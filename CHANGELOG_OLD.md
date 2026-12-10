@@ -1267,6 +1267,9 @@
 
 ### 0.0.2 (2024-01-12)
 * (BenAhrdt) initial release
+## 1.22.38 (2026-10-13)
+- (BenAhrdt) Ignore adapter-internal and generated virtual bridge IDs when reporting missing foreign objects.
+
 ## 1.22.37 (2026-10-13)
 - (BenAhrdt) Keep bridge configurations when referenced foreign objects are deleted and report missing IDs with device and attribute context.
 

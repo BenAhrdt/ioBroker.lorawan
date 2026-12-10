@@ -1,9 +1,22 @@
 {
   "common": {
     "name": "lorawan",
-    "version": "1.22.42",
+    "version": "1.22.43",
     "declareUsedResources": true,
     "news": {
+      "1.22.43": {
+        "en": "Add an `unreachable` state with role `indicator.maintenance.unreach` for bridged devices while keeping the existing `available` state.\nAdd a neutral Home Assistant `received` state for JSON-role states while exposing object fields as attributes and wrapping non-object payloads below `payload`.\nIsolate the Bridge unit-test mocks so the complete test suite no longer starts a real MQTT client.",
+        "de": "Fügen Sie den Status `indicator.maintenance.unreach` für Bridge-Geräte hinzu und belassen Sie den Status `verfügbar`.\nGeben Sie Home Assistant den Status „erhalten“ für JSON-Rollenstatus ein, der Objektfelder als Attribute ausgibt und Nutzdaten unter „Nutzlast“ umschließt.\nIsolieren Sie die Bridge-Unit-Test-Mocks, damit sie keinen MQTT-Client mehr startet.",
+        "ru": "Добавьте «недоступное» состояние с ролью `indicator.maintenance.unreach` для мостовых устройств, сохранив существующее состояние «доступно».\nДобавьте нейтральное состояние Home Assistant «получено» для состояний роли JSON, отображая поля объектов в качестве атрибутов и помещая необъектные полезные данные под «полезную нагрузку».\nИзолируйте макеты модульных тестов Bridge, чтобы полный набор тестов больше не запускал настоящий клиент MQTT.",
+        "pt": "Adicione um estado `inalcançável` com a função `indicator.maintenance.unreach` para dispositivos conectados, mantendo o atual.\nAdicione um estado neutro de “recebido” no Home Assistant para os estados de função JSON, expondo campos de objetos como atributos e empacotando cargas sem objeto.\nIsole os simulados do Bridge para que toda a suíte não inicie mais um cliente MQTT real.",
+        "nl": "Voeg een status „onbereikbaar” toe met de rol „indicator.maintenance.unreach” voor overbrugde apparaten, met behoud van de bestaande status „beschikbaar”.\nVoeg een neutrale status 'ontvangen' van Home Assistant toe voor JSON-rolstatussen, waarbij objectvelden als attributen worden weergegeven en payloads die geen objecten zijn onder de `payload` worden geplaatst.\nIsoleer de proefmodellen van de Bridge-eenheden zodat de volledige testsuite niet langer een echte MQTT-client start.",
+        "fr": "Ajoutez un état « inaccessible » avec le rôle « indicator.maintenance.unreach » pour les appareils pontés tout en conservant l'état « disponible ».\nAjoutez un état neutre « reçu » à Home Assistant pour les états de rôle JSON tout en exposant les champs objets en tant qu'attributs et en encadrant les charges utiles non liées à des objets.\nIsolez les simulations de test unitaire Bridge afin que la suite de tests ne démarre plus un vrai client MQTT.",
+        "it": "Aggiunga uno stato «irraggiungibile» con ruolo «indicator.maintenance.unreach» per i dispositivi con bridge mantenendo lo stato «disponibile».\nAggiunga uno stato neutro di Home Assistant «ricevuto» per i ruoli JSON esponendo i campi oggetto come attributi e inserendo i payload non oggetto\nIsola i simulatori di Bridge in modo che l'intera suite non avvii più un vero client MQTT.",
+        "es": "Añada un estado «inalcanzable» con el rol «indicator.maintenance.unreach» para los dispositivos puenteados y mantenga el estado «disponible» existente.\nAñada un estado neutro de «recibido» a Home Assistant para los estados de rol JSON mientras expone los campos de objetos como atributos y coloca las cargas que no son objetos por debajo de «carga útil».\nAísle los simulacros de prueba unitaria de Bridge para que todo el conjunto ya no inicie un cliente MQTT real.",
+        "pl": "Dodaj stan „nieosiągalny” z rolą „indicator.mantenance.unreach” dla urządzeń mostkowych przy zachowaniu istniejącego stanu „available”.\nDodaj neutralny stan „otrzymanego” asystenta głównego dla stanów JSON-Role podczas wyświetlania pól obiektów jako atrybutów i zawijania ładunków niebędących obiektami poniżej „payload”.\nWyizoluj kpiny z testów jednostek Bridge, aby kompletny pakiet testowy nie uruchamiał już prawdziwego klienta MQTT.",
+        "uk": "Додайте стан `unreachable` з роллю `indicator.maintenance .unreach` для мостових пристроїв, зберігаючи існуючий стан `доступно`.\nДодайте нейтральний стан Home Assistant `ed` для станів JSON-ролей, виставляючи поля об'єкта як атрибути та обертаючи необ'єктні корисні навантаження нижче `корисного навантаження`.\nІзолюйте макети для тестування блоків Bridge, щоб повний набір тестів більше не запустив реальний клієнт MQTT.",
+        "zh-cn": "为桥接设备添加一个角色为 “indicator.maintenance.unreach” 的 “不可访问” 状态，同时保持现有的 “可用” 状态。\n为 JSON 角色状态添加中立的家庭助理 “已接收” 状态，同时将对象字段作为属性公开，并将非对象有效载荷包装在 “有效负载” 下方。\n隔离 Bridge 单元测试模拟，这样完整的测试套件就不会再启动真正的 MQTT 客户端。"
+      },
       "1.22.42": {
         "en": "Restrict namespace checks to complete ioBroker ID segments so instance `lorawan.1` does not process objects or states from `lorawan.10` and higher instances.\nAppend `3F` to the Vicki `ExternalTemperature` downlink payload.\nUpdate the development test framework dependency `@iobroker/testing` to version `6.3.2`.",
         "de": "Beschränken Sie Namespace-Checks auf komplette IOBroker-ID-Segmente, sodass Instanz `lorawan.1` keine Objekte oder Status ab `lorawan.10` verarbeitet.\nHängen Sie `3F` an den Vicki `ExternalTemperature`-Downlink an.\nAktualisieren Sie die TFRAME-Abhängigkeit `@iobroker /testing` auf Version `6.3.2`.",
@@ -81,19 +94,6 @@
         "pl": "Zachowaj konfiguracje mostka po usunięciu obiektów obcych, do których odwołuje się, i zgłaszaj brakujące identyfikatory z kontekstem urządzenia i atrybutu.",
         "uk": "Зберігайте конфігурації мосту, коли видаляються сторонні об'єкти, на які посилаються, і повідомляйте про відсутні ідентифікатори з контекстом",
         "zh-cn": "删除引用的异物时保留桥接配置，并使用设备和属性上下文报告缺失的 ID。"
-      },
-      "1.22.36": {
-        "en": "Add the Home Assistant `json_attributes_topic` discovery attribute for states with the ioBroker role `json`.",
-        "de": "Fügen Sie das Suchattribut `json_attributes_topic` für Staaten mit der ioBroker-Rolle `json` hinzu.",
-        "ru": "Добавьте атрибут обнаружения Home Assistant `json_attributes_topic` для состояний с ролью IOBroker `json`.",
-        "pt": "Adicione o atributo `json_attributes_topic` do Home Assistant para estados com a função IOBroker `json`.",
-        "nl": "Voeg het 'json_attributes_topic'-ontdekkingskenmerk van Home Assistant toe voor staten met de IOBroker-rol `json`.",
-        "fr": "Ajoutez l'attribut de découverte « json_attributes_topic » du Home Assistant pour les états ayant le rôle « json » dans IOBroker.",
-        "it": "Aggiungi l'attributo di rilevamento «json_attributes_topic» di Home Assistant per gli stati con il ruolo «json».",
-        "es": "Añada el atributo de descubrimiento `json_attributes_topic` de Home Assistant para los estados con el rol `json` de IOBroker.",
-        "pl": "Dodaj atrybut wykrywania „json_attributes_topic` asystenta głównego dla stanów z rolą ioBroker `json`.",
-        "uk": "Додайте атрибут виявлення домашнього помічника `json_attributes_topic` для станів з роллю ioBroker `json`.",
-        "zh-cn": "为 IOBroker 角色为 “json” 的州添加家庭助理 “json_attributes_topic” 发现属性。"
       }
     },
     "titleLang": {
