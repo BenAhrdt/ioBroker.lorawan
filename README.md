@@ -28,6 +28,9 @@ For numeric sensor entities, the bridge assigns Home Assistant `device_class` an
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (BenAhrdt) Add an `unreachable` state with role `indicator.maintenance.unreach` for bridged devices while keeping the existing `available` state.
+
 ### 1.22.42 (2026-11-26)
 - (BenAhrdt) Restrict namespace checks to complete ioBroker ID segments so instance `lorawan.1` does not process objects or states from `lorawan.10` and higher instances.
 - (BenAhrdt) Append `3F` to the Vicki `ExternalTemperature` downlink payload.

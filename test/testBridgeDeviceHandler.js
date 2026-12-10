@@ -52,7 +52,18 @@ describe('Bridge device availability', () => {
             },
         });
 
+        expect(adapter.extendObject).to.have.been.calledWith(
+            'lorawan.0.bridge.devices.device.unreachable',
+            sinon.match({
+                common: sinon.match({
+                    type: 'boolean',
+                    role: 'indicator.maintenance.unreach',
+                    def: false,
+                }),
+            }),
+        );
         expect(adapter.setState).to.have.been.calledWith('lorawan.0.bridge.devices.device.available', false, true);
+        expect(adapter.setState).to.have.been.calledWith('lorawan.0.bridge.devices.device.unreachable', true, true);
 
         adapter.setState.resetHistory();
         await handler.generateDeviceStructure({
@@ -63,6 +74,7 @@ describe('Bridge device availability', () => {
         });
 
         expect(adapter.setState).to.have.been.calledWith('lorawan.0.bridge.devices.device.available', true, true);
+        expect(adapter.setState).to.have.been.calledWith('lorawan.0.bridge.devices.device.unreachable', false, true);
     });
 
     it('ignores button availability for the device aggregate', async () => {
