@@ -181,7 +181,7 @@ describe('Bridge Home Assistant discovery attributes', () => {
         expect(discoveryObject.payload.device).to.include({ via_device: 'lorawan_0' });
     });
 
-    it('adds the state topic as json attributes topic for json states', async () => {
+    it('adds a scalar value template and the state topic as json attributes topic for json states', async () => {
         const bridge = createBridgeForStateAttributes();
         const stateTopic = 'lorawan_1/geburtstag/alias_0_allgemein_geburtstag_json/state';
 
@@ -192,7 +192,12 @@ describe('Bridge Home Assistant discovery attributes', () => {
             stateTopic,
         );
 
-        expect(attributes).to.deep.include({ json_attributes_topic: stateTopic });
+        expect(attributes).to.deep.include({
+            json_attributes_topic: stateTopic,
+            json_attributes_template:
+                "{% if value_json is mapping %}{{ value_json | tojson }}{% else %}{{ {'payload': value_json} | tojson }}{% endif %}",
+            value_template: "{{ 'received' }}",
+        });
     });
 
     it('does not add a json attributes topic for other roles', async () => {
