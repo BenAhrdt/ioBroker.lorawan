@@ -31,6 +31,7 @@ For numeric sensor entities, the bridge assigns Home Assistant `device_class` an
 ### **WORK IN PROGRESS**
 - (BenAhrdt) Add an `unreachable` state with role `indicator.maintenance.unreach` for bridged devices while keeping the existing `available` state.
 - (BenAhrdt) Add a neutral Home Assistant `received` state for JSON-role states while exposing object fields as attributes and wrapping non-object payloads below `payload`.
+- (BenAhrdt) Isolate the Bridge unit-test mocks so the complete test suite no longer starts a real MQTT client.
 
 ### 1.22.42 (2026-11-26)
 - (BenAhrdt) Restrict namespace checks to complete ioBroker ID segments so instance `lorawan.1` does not process objects or states from `lorawan.10` and higher instances.

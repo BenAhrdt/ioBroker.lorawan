@@ -14,19 +14,24 @@ function setCachedExport(modulePath, exportedValue) {
 describe('Home Assistant sensor discovery attributes', () => {
     let Bridge;
     let bridge;
+    let bridgePath;
+    let originalBridgeModule;
     let mqttClientPath;
     let deviceHandlerPath;
     let originalMqttClient;
     let originalDeviceHandler;
 
     before(() => {
+        bridgePath = require.resolve('./lib/modules/bridge');
         mqttClientPath = require.resolve('./lib/modules/bridgeMqttclient');
         deviceHandlerPath = require.resolve('./lib/modules/bridgeDeviceHandler');
+        originalBridgeModule = require.cache[bridgePath];
         originalMqttClient = require(mqttClientPath);
         originalDeviceHandler = require(deviceHandlerPath);
+        delete require.cache[bridgePath];
         setCachedExport(mqttClientPath, class {});
         setCachedExport(deviceHandlerPath, class {});
-        Bridge = require('./lib/modules/bridge');
+        Bridge = require(bridgePath);
     });
 
     beforeEach(() => {
@@ -42,6 +47,10 @@ describe('Home Assistant sensor discovery attributes', () => {
     after(() => {
         setCachedExport(mqttClientPath, originalMqttClient);
         setCachedExport(deviceHandlerPath, originalDeviceHandler);
+        delete require.cache[bridgePath];
+        if (originalBridgeModule) {
+            require.cache[bridgePath] = originalBridgeModule;
+        }
         sinon.restore();
     });
 
