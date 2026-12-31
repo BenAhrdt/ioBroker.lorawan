@@ -65,7 +65,7 @@ I have no affiliation with the mentioned brands or their subsidiaries, logos, or
 ## License
 MIT License
 
-Copyright (c) 2025-2026 BenAhrdt <bsahrdt@gmail.com>  
+Copyright (c) 2025-2027 BenAhrdt <bsahrdt@gmail.com>  
 Copyright (c) 2025-2026 Joerg Froehner <LoraWan@hafenmeister.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
