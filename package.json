@@ -41,7 +41,7 @@
     "@iobroker/eslint-config": "^2.2.0",
     "@iobroker/testing": "^6.3.6",
     "@tsconfig/node22": "^22.0.8",
-    "@types/lodash": "^4.17.27",
+    "@types/lodash": "^4.17.28",
     "@types/node": "^22.20.8",
     "typescript": "~5.9.3"
   },
